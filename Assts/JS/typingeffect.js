@@ -37,7 +37,7 @@ function erase() {
 
 document.addEventListener("DOMContentLoaded", function () {
   if (textArray.length) setTimeout(type, newTextDelay);
-}); 
+});
 
 //////////////////////// circle Animation ///////////////////////////////
 document.addEventListener("DOMContentLoaded", () => {
@@ -52,13 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const ctx = canvas.getContext("2d");
 
   // Fixed positioning values for the circle
-  const radius = 300;    // Distance from center to path
-  const centerX = 300;   // Horizontal center point of the arc
-  const centerY = 250;   // Vertical center point of the arc
+  const radius = 300; // Distance from center to path
+  const centerX = 300; // Horizontal center point of the arc
+  const centerY = 250; // Vertical center point of the arc
 
   // Timing controls
   const moveDuration = 6000; // How long each image takes to move from left to right (ms)
-  const gapTime = 2000;      // Delay before the next image starts moving (ms)
+  const gapTime = 2000; // Delay before the next image starts moving (ms)
   const totalCycle = moveDuration + gapTime * (images.length - 1); // Full animation loop time
 
   /**
@@ -73,8 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.arc(centerX, centerY, radius, Math.PI, 0, false); // Draw half-circle (left to right)
 
     ctx.strokeStyle = "#0d6efd"; // Blue color (Bootstrap primary)
-    ctx.lineWidth = 3;           // Path thickness
-    ctx.shadowBlur = 0;          // No glow effect
+    ctx.lineWidth = 3; // Path thickness
+    ctx.shadowBlur = 0; // No glow effect
     ctx.stroke();
 
     ctx.setLineDash([]); // Reset dash style for any future drawings
@@ -124,12 +124,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // If image is within its movement window
       if (t >= 0 && t <= 1) {
-        const eased = easeInOutSine(t);   // Smooth motion
-        const angle = eased * 180;        // Map eased progress to arc degrees
-        positionImage(img, angle);        // Move image
-        img.style.opacity = 1;            // Show image while moving
+        const eased = easeInOutSine(t); // Smooth motion
+        const angle = eased * 180; // Map eased progress to arc degrees
+        positionImage(img, angle); // Move image
+        img.style.opacity = 1; // Show image while moving
       } else {
-        img.style.opacity = 0;            // Hide image when not moving
+        img.style.opacity = 0; // Hide image when not moving
       }
     });
 
@@ -142,36 +142,41 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ///////////////////////////////////////////////////////// curser aniamtion ///////////////////////////////////////////////
 
-document.addEventListener("mousemove", function(e) {
-    const ripple = document.createElement("div");
-    ripple.className = "ripple";
+document.addEventListener("mousemove", function (e) {
+  const ripple = document.createElement("div");
+  ripple.className = "ripple";
 
-    // Random glow color
-    const colors = ["rgba(0,255,255,0.7)", "rgba(255,0,255,0.7)", "rgba(255,255,0,0.7)", "rgba(0,255,100,0.7)"];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    ripple.style.border = `2px solid ${color}`;
-    ripple.style.boxShadow = `0 0 20px ${color}`;
+  // Random glow color
+  const colors = [
+    "rgba(0,255,255,0.7)",
+    "rgba(255,0,255,0.7)",
+    "rgba(255,255,0,0.7)",
+    "rgba(0,255,100,0.7)",
+  ];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  ripple.style.border = `2px solid ${color}`;
+  ripple.style.boxShadow = `0 0 20px ${color}`;
 
-    ripple.style.left = `${e.pageX}px`;
-    ripple.style.top = `${e.pageY}px`;
+  ripple.style.left = `${e.pageX}px`;
+  ripple.style.top = `${e.pageY}px`;
 
-    document.body.appendChild(ripple);
+  document.body.appendChild(ripple);
 
-    setTimeout(() => {
-        ripple.remove();
-    }, 1000);
+  setTimeout(() => {
+    ripple.remove();
+  }, 1000);
 });
 
 /////////////////////////////////////////////// Scroll animtion/////////////////////////////
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
     e.preventDefault();
 
-    const target = document.querySelector(this.getAttribute('href'));
+    const target = document.querySelector(this.getAttribute("href"));
     if (target) {
       window.scrollTo({
         top: target.offsetTop,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
     }
   });
@@ -179,41 +184,58 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 /////////////////////////// navbar ////////////////////////////////
 
-document.body.addEventListener("dblclick", function(e) {
+document.body.addEventListener("dblclick", function (e) {
   e.preventDefault(); // double click pe text selection avoid kare
-  document.querySelector(".secondaryNavbar").classList.toggle("secandary_navbar_active");
+  document
+    .querySelector(".secondaryNavbar")
+    .classList.toggle("secandary_navbar_active");
 });
 
-window.addEventListener("scroll", function() {
+window.addEventListener("scroll", function () {
   const secondaryNavbar = document.querySelector(".secondaryNavbar");
   let scrollPosition = window.scrollY; // yeh missing tha
   let triggerPoint = window.innerHeight * 0.8; // 101vh
 
   if (scrollPosition <= triggerPoint) {
-    secondaryNavbar.classList.remove("secandary_navbar_active"); 
+    secondaryNavbar.classList.remove("secandary_navbar_active");
   } else {
-    secondaryNavbar.classList.add("secandary_navbar_active"); 
+    secondaryNavbar.classList.add("secandary_navbar_active");
   }
 });
-
+function firstdot() {
+  const name = (document.getElementById("name").innerHTML = "Osama");
+  const img = document.getElementById("img");
+  img.src = "Assts/Pics/osam.png";
+  const text =
+    "Osama Bahi is a talented frontend web developer. He creates responsive and modern user interfaces. With creativity and skill, he makes the web more beautiful.";
+  document.getElementById("text").innerHTML= text
+  const put = document.getElementById("put");
+  put.innerHTML = data; // or use insertAdjacentHTML if you want to append
+}
 
 ////////////////////////////// tool tips ////////////////////////////
-const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-tooltipTriggerList.forEach(el => {
+const tooltipTriggerList = document.querySelectorAll(
+  '[data-bs-toggle="tooltip"]'
+);
+tooltipTriggerList.forEach((el) => {
   new bootstrap.Tooltip(el);
 });
 //////////////////////// princing toogle jss ///////////////////////////
 function Annaully() {
- document.getElementById("mon").classList.remove("active");
+  document.getElementById("mon").classList.remove("active");
   document.getElementById("ann").classList.add("active");
-   const packges1 =' <span class="currency">₹</span>181<span class="off"> 20% off</span><span class="per-month">Per year</span>';
-   const packges2 =' <span class="currency">₹</span>411<span class="off"> 30% off</span><span class="per-month">Per year</span>';
-   const packges3 =' <span class="currency">₹</span>594<span class="off"> 50% off</span><span class="per-month">Per year</span>';
-  document.getElementById("packge1").innerHTML=  packges1;
-  document.getElementById("packge2").innerHTML=  packges2;
-  document.getElementById("packge3").innerHTML=  packges3;
+  const packges1 =
+    ' <span class="currency">₹</span>181<span class="off"> 20% off</span><span class="per-month">Per year</span>';
+  const packges2 =
+    ' <span class="currency">₹</span>411<span class="off"> 30% off</span><span class="per-month">Per year</span>';
+  const packges3 =
+    ' <span class="currency">₹</span>594<span class="off"> 50% off</span><span class="per-month">Per year</span>';
+  document.getElementById("packge1").innerHTML = packges1;
+  document.getElementById("packge2").innerHTML = packges2;
+  document.getElementById("packge3").innerHTML = packges3;
 }
 function month() {
- document.getElementById("mon").classList.add("active");
+  document.getElementById("mon").classList.add("active");
   document.getElementById("ann").classList.remove("active");
 }
+/////////////////////////////// Teams Fuction ///////////////////////////////

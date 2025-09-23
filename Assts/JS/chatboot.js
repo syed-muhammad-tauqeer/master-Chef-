@@ -13,6 +13,8 @@ function shortnavbar() {
 }
 
 ////////////////////// Send Message And Display Meassage /////////////////////////////
+let voice;
+let aiResponses = [];  
 
 async function send() {
     const tempbox = document.getElementById("teampray_box");
@@ -23,10 +25,10 @@ async function send() {
 
     const chat_con = document.getElementById("chat-container");
 
+    // ----------- User Message -----------
     const userbox = document.createElement("div");
     userbox.classList.add("user", "message");
-    
-    // 👇 User message character limit aur "Show more" feature
+
     if (textget.length > 100) {
         const shortText = textget.substring(0, 100) + "...";
         const fullText = textget;
@@ -40,21 +42,21 @@ async function send() {
         showMoreBtn.innerText = "Show more";
 
         showMoreBtn.addEventListener("click", (event) => {
-            event.preventDefault(); 
+            event.preventDefault();
             spanElement.innerText = fullText;
             showMoreBtn.style.display = "none";
         });
 
         userbox.appendChild(spanElement);
         userbox.appendChild(showMoreBtn);
-
     } else {
         userbox.innerText = textget;
     }
-    
+
     chat_con.appendChild(userbox);
     document.getElementById("search").value = "";
 
+    // ----------- AI Placeholder -----------
     const aibox = document.createElement("div");
     aibox.classList.add("ai", "message");
     aibox.innerText = "Thinking... 🤔";
@@ -76,7 +78,7 @@ async function send() {
                         {
                             parts: [
                                 {
-                                    text: `Aap ek helpful Master Chef assistant hain. User ne pucha hai: "${textget}". is ka answer da  `,
+                                    text: `You are Master Chef AI. Give only recipe related answers in English: ${textget}`,
                                 },
                             ],
                         },
@@ -88,53 +90,111 @@ async function send() {
         if (!response.ok) {
             const errorData = await response.json();
             console.error("API Error Response:", errorData);
-            aibox.innerText = `❌ API se error mila: ${errorData.error.message}`;
+            aibox.innerText = `❌ API se error: ${errorData.error.message}`;
             return;
         }
 
         const data = await response.json();
-        aibox.innerHTML = ""; // Clear the "Thinking..." text
+        aibox.innerHTML = "";
 
         if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
             const responseText = data.candidates[0].content.parts[0].text;
-            
+
+            aiResponses.push(responseText);
+
             const responseTextSpan = document.createElement("span");
             responseTextSpan.innerText = responseText;
             aibox.appendChild(responseTextSpan);
 
-            // 👇 AI message ke liye copy button
-            const copyButton = document.createElement("button");
-            copyButton.innerHTML = `<i class="bi bi-clipboard"></i>`
-            copyButton.classList.add("copy-btn"); 
+            // ------- Actions (Like, Copy, Voice) -------
+            const actions = document.createElement("div");
+            actions.classList.add("actions");
 
-            copyButton.addEventListener("click", () => {
-                navigator.clipboard.writeText(responseText)
-                    .then(() => {
-                        copyButton.innerHTML = "Copied!";
-                        setTimeout(() => {
-                            copyButton.innerHTML = `<i class="bi bi-clipboard"></i>`;
-                        }, 2000); 
-                    })
-                    .catch(err => {
-                        console.error('Failed to copy text: ', err);
-                        copyButton.innerText = "Error!";
-                        setTimeout(() => {
-                            copyButton.innerHTML = '<i class="bi bi-clipboard"></i>';
-                        }, 2000);
-                    });
+            // ❤️ Like
+            const likeBtn = document.createElement("button");
+            likeBtn.innerHTML = "🤍";
+            likeBtn.classList.add("like-btn");
+            likeBtn.addEventListener("click", () => {
+                likeBtn.classList.toggle("liked");
+                likeBtn.innerHTML = likeBtn.classList.contains("liked") ? "❤️" : "🤍";
             });
 
-            aibox.appendChild(copyButton);
+            // 📋 Copy
+            const copyBtn = document.createElement("button");
+            copyBtn.innerHTML = "📋";
+            copyBtn.addEventListener("click", async () => {
+                await navigator.clipboard.writeText(responseText);
+                showToast("✅ Copied!");
+            });
+
+            // 🔊 Voice
+            const voiceBtn = document.createElement("button");
+            voiceBtn.innerHTML = "🔊";
+            voiceBtn.addEventListener("click", () => {
+                if (voice && speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                    voice = null;
+                    voiceBtn.innerHTML = "🔊";
+                } else {
+                    voice = new SpeechSynthesisUtterance(responseText);
+                    speechSynthesis.speak(voice);
+                    voiceBtn.innerHTML = "⏹️";
+                    voice.onend = () => {
+                        voiceBtn.innerHTML = "🔊";
+                        voice = null;
+                    };
+                }
+            });
+
+            actions.appendChild(likeBtn);
+            actions.appendChild(copyBtn);
+            actions.appendChild(voiceBtn);
+
+            aibox.appendChild(actions);
 
         } else {
             console.error("No candidates in response:", data);
-            aibox.innerText = "⚠️ Maaf kijiye, AI ne koi jawab nahi diya.";
+            aibox.innerText = "⚠️ Sorry, AI did not return any response.";
         }
     } catch (err) {
         console.error("API call failed:", err);
         aibox.innerText = "❌ Failed to connect to AI. Please check your network.";
     }
 }
+
+// ✅ Toast function (for copy msg)
+function showToast(msg) {
+    let toast = document.createElement("div");
+    toast.className = "toast-msg";
+    toast.innerText = msg;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 300);
+    }, 2000);
+}
+
+// ✅ Enter key ka fix
+document.getElementById("search").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    send();
+  }
+});
+
+// ✅ New Chat
+function newchat() {
+    document.getElementById("chat-container").innerHTML = "";
+    const tempbox = document.getElementById("teampray_box");
+    tempbox.classList.remove("d-none");
+    document.getElementById("search_chat_box").classList.add("d-none");
+}
+
 
 // Enter key ka fix
 document.getElementById("search").addEventListener("keydown", function(event) {
@@ -348,3 +408,40 @@ function img1() {
         con.appendChild(ai);
     }
 }
+document.addEventListener('DOMContentLoaded', () => {
+            const backgroundContainer = document.getElementById('body');
+            const leafImages = [
+                '../Pics/121.png',
+                '../Pics/122.png',
+                '../Pics/123.png',
+                '../Pics/121.png',
+                '../Pics/122.png',
+                '../Pics/123.png',
+                '../Pics/121.png',
+                '../Pics/122.png',
+                '../Pics/123.png'
+            ];
+
+            function createLeaf() {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                leaf.style.left = `${Math.random() * 100}vw`;
+                leaf.style.top = `-10vh`;
+                leaf.style.backgroundImage = `url('${leafImages[Math.floor(Math.random() * leafImages.length)]}')`;
+                
+                const size = Math.random() * 50 + 20; // Random size between 20px and 70px
+                leaf.style.width = `${size}px`;
+                leaf.style.height = `${size}px`;
+                
+                const animationDuration = Math.random() * 5 + 8; // Random duration between 8s and 13s
+                leaf.style.animationDuration = `${animationDuration}s`;
+                
+                backgroundContainer.appendChild(leaf);
+                
+                setTimeout(() => {
+                    leaf.remove();
+                }, animationDuration * 1000);
+            }
+
+            setInterval(createLeaf, 500); // Create a new leaf every 0.5 seconds
+        });

@@ -1,18 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-   
-  </head>
-  <body>
-<div class="text_container">
-      <div class="text">
-        <h1>Hello My Dear</h1>
-        <span>This is a Beautifull Background Animation</span>
-      </div>
-    </div>
-  </body>
-  <
+<head>
+  <meta charset="UTF-8" />
+  <title>Recipe Voice Test</title>
+</head>
+<body>
+  <h2>AI Recipe Voice Demo</h2>
+  <textarea id="recipeText" rows="5" cols="50">Take 2 cups of rice, boil them for 15 minutes, then add spices...</textarea>
+  <br><br>
+  <button onclick="playRecipe()">🔊 Play Recipe</button>
+  <button onclick="stopRecipe()">⏹ Stop</button>
+
+  <script>
+    function speakText(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ur-PK"; // "ur-PK" ya "hi-IN" bhi try kar sakte ho
+      speechSynthesis.speak(utterance);
+    }
+
+    function playRecipe() {
+      const text = document.getElementById("recipeText").value;
+      speakText(text);
+    }
+
+    function stopRecipe() {
+      speechSynthesis.cancel();
+    }
+  </script>
+</body>
 </html>
