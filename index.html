@@ -7,6 +7,9 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="Assts/CSS/hero.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Bootstrap -->
     <link
@@ -215,10 +218,192 @@
         </div>
       </div>
     </section>
+    <br /><br />
+    <!-- Review Section -->
+    <div class="reveiwbody">
+      <div class="review-section">
+        <h2 class="section-title">Customer Reviews</h2>
 
-    <!-- Team Section -->
-    
+        <div class="reviews-container">
+          <div class="reviews-slider"></div>
+          <div class="slider-controls">
+            <button class="slider-btn prev-btn">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next-btn">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="slider-dots"></div>
+        </div>
 
+        <button class="add-review-btn" id="openPopup">
+          <i class="fas fa-plus-circle"></i> Add Your Review
+        </button>
+      </div>
+
+      <!-- Popup -->
+      <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+          <div class="popup-header">
+            <h3 class="popup-title">Add Your Review</h3>
+            <button class="close-popup" id="closePopup">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form class="popup-form" id="reviewForm">
+            <div class="form-group">
+              <label for="userName">Your Name</label>
+              <input type="text" id="userName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Your Email</label>
+              <input type="email" id="userEmail" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userImage">Upload Image (optional)</label>
+              <input type="file" id="userImage" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label>Rating</label>
+              <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" /><label
+                  for="star5"
+                  ><i class="fas fa-star"></i
+                ></label>
+                <input type="radio" id="star4" name="rating" value="4" /><label
+                  for="star4"
+                  ><i class="fas fa-star"></i
+                ></label>
+                <input type="radio" id="star3" name="rating" value="3" /><label
+                  for="star3"
+                  ><i class="fas fa-star"></i
+                ></label>
+                <input type="radio" id="star2" name="rating" value="2" /><label
+                  for="star2"
+                  ><i class="fas fa-star"></i
+                ></label>
+                <input
+                  type="radio"
+                  id="star1"
+                  name="rating"
+                  value="1"
+                  required /><label for="star1"
+                  ><i class="fas fa-star"></i
+                ></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewText">Your Review</label>
+              <textarea id="reviewText" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- FAQs Sections -->
+    <br /><br />
+    <div id="faqbody">
+      <div class="wrap">
+        <!-- FAQ HEADER -->
+        <div class="faq-header">
+          <div class="serif">Frequently</div>
+          <div class="rest">Asked Questions</div>
+        </div>
+
+        <!-- FAQ GRID -->
+        <div class="cols">
+          <div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <div class="faq-header-row">
+                  <div class="question">
+                    How does Master Chief AI help me in daily tasks?
+                  </div>
+                  <button class="icon-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="answer">
+                  Master Chief AI automates your daily workflow, manages
+                  reminders, analyzes data, and provides smart suggestions so
+                  you save time and focus on important tasks.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-header-row">
+                  <div class="question">
+                    Can Master Chief AI integrate with tools I already use?
+                  </div>
+                  <button class="icon-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="answer">
+                  Yes! Master Chief AI easily integrates with popular tools like
+                  Google Workspace, Slack, Trello, and many others.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-header-row">
+                  <div class="question">
+                    How do I get customer support if I face issues?
+                  </div>
+                  <button class="icon-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="answer">
+                  We offer 24/7 customer support through live chat, email, and
+                  phone. Our AI-powered assistant can also help you instantly
+                  with most queries.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-header-row">
+                  <div class="question">
+                    What subscription plan is best for small businesses?
+                  </div>
+                  <button class="icon-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="answer">
+                  The Professional Plan is perfect for small businesses as it
+                  includes collaboration tools, integrations, and advanced
+                  reporting at an affordable price.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT ART -->
+          <div class="right-art" aria-hidden="true">
+            <div class="art-circle">
+              <img
+                class="pic"
+                src="Assts/Pics/Faq image.png"
+                alt="decorative art" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CALLOUT -->
+        <div class="callout">
+          <span class="big">Turn your ideas into powerful</span>
+          <span class="sub"
+            >solutions faster, smarter, and effortlessly with Master Chief
+            AI.</span
+          >
+          <div>
+            <a class="cta" href="#">
+              <i class="fas fa-magic"></i> Command Your AI Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Footer Section -->
     <footer class="footer-section">
       <div class="newsletter-container">
@@ -295,7 +480,6 @@
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
       AOS.init({
-      
         once: false,
       });
     </script>

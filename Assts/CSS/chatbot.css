@@ -178,9 +178,10 @@
   width: 100% !important;
 }
 .search {
-  width: 70% !important;
-  height: 50px;
-  border-radius: 30px;
+  width: 100% !important;
+  height: 0px;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px ;
   background-color: white;
   border: 2px solid orange !important;
   padding-left: 20px;
@@ -263,6 +264,53 @@
   100% { transform: scale(1.0); }
 }
 
+.btn-saerch-bar{
+  width: 50px;
+  height: 50px;
+  background-color: #ffa500;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.Form{
+  width: 70%;
+
+}
+.btn-send{
+  background-color: #ffa500;
+  color: white;
+  height: 57px;
+  width: 80px;
+  border-top-right-radius: 30px ;
+  border-bottom-right-radius:30px ;
+  margin-left: -2% !important;
+  margin-top: -0.5% !important;
+}
+.search {
+    width: 100%;
+    min-height: 3em;   /* 1 row */
+    max-height: 4.5em;   /* ~3 rows */
+    resize: none;        /* user resize disable (optional) */
+    overflow-y: auto;    /* scroll jab 3 row cross kare */
+    scrollbar-width: thin;              /* thin ya auto */
+  scrollbar-color: orange #f1f1f1;
+  position: relative;    /* thumb track */
+  z-index: 2;
+  }
+  .search::-webkit-scrollbar {
+  width: 8px;              /* scrollbar ki width */
+}
+
+.search::-webkit-scrollbar-thumb {
+  background-color: orange;  /* scroll ka color */
+  border-radius: 4px;
+}
+
+.search::-webkit-scrollbar-track {
+  background: #f1f1f1;       /* scrollbar ka background */
+}
 
 .imgupload {
   align-self: flex-end;
@@ -441,6 +489,7 @@ h2 {
   height: 550px !important;
   left: 50%;
   top: 50%;
+  z-index: 5;
   transform: translate(-50%, -50%) scale(0.9);
   background: rgba(255, 255, 255, 0.25);
   border: 2px solid orange;
@@ -484,7 +533,10 @@ h2 {
   -webkit-line-clamp: unset; /* Show all lines when expanded */
   overflow: visible;
 }
-
+#search_chat_box{
+  position: relative;
+  z-index: 5;
+}
 /* Style for the expand/collapse button */
 .expand-btn {
   background: transparent;

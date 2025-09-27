@@ -1,31 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Recipe Voice Test</title>
-</head>
-<body>
-  <h2>AI Recipe Voice Demo</h2>
-  <textarea id="recipeText" rows="5" cols="50">Take 2 cups of rice, boil them for 15 minutes, then add spices...</textarea>
-  <br><br>
-  <button onclick="playRecipe()">🔊 Play Recipe</button>
-  <button onclick="stopRecipe()">⏹ Stop</button>
+<div
+            class="d-flex flex-row align-items-center justify-content-center gap-2  searchs">
+            <form
+              action=""
+              class="d-flex flex-row align-items-center justify-content-center gap-2 foo">
+              <input
+                type="text"
+                class="search"
+                id="search"
+                oninput="resizeInput(this)" />
+              <button
+                class="send d-flex align-items-center justify-content-center"
+                onclick="send()"
+                type="button">
+               
+              </button>
+            </form>
+          </div>
 
-  <script>
-    function speakText(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ur-PK"; // "ur-PK" ya "hi-IN" bhi try kar sakte ho
-      speechSynthesis.speak(utterance);
-    }
-
-    function playRecipe() {
-      const text = document.getElementById("recipeText").value;
-      speakText(text);
-    }
-
-    function stopRecipe() {
-      speechSynthesis.cancel();
-    }
-  </script>
-</body>
-</html>
+          <!-- Extra Buttons -->
+          <div class="d-flex flex-row align-items-center gapps">
+            <button class="send"><i class="bi bi-plus-lg fs-3"></i></button>
+            <div class="gap-2 d-flex flex-row align-items-center">
+              <button class="send"><i class="bi bi-soundwave fs-3"></i></button>
+              <button class="send">
+                <i class="bi bi-receipt-cutoff fs-3"></i>
+              </button>
+            </div>
+          </div>

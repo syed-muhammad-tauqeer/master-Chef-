@@ -239,3 +239,209 @@ function month() {
   document.getElementById("ann").classList.remove("active");
 }
 /////////////////////////////// Teams Fuction ///////////////////////////////
+// Load reviews from localStorage or use initialReviews
+    const initialReviews = [
+  {
+    id: 1,
+    name: "Emily Carter",
+    email: "emily.carter@example.com",
+    avatar: "https://randomuser.me/api/portraits/women/45.jpg",
+    rating: 5,
+    text: "Master Chef AI completely changed the way I cook! I just type the ingredients I have at home, and it instantly gives me creative recipes. The step-by-step instructions feel like a real chef guiding me in the kitchen. Highly recommended!",
+    date: "2025-09-26",
+  },
+  {
+    id: 2,
+    name: "Rajesh Kumar",
+    email: "rajesh.kumar@example.com",
+    avatar: "https://randomuser.me/api/portraits/men/34.jpg",
+    rating: 4,
+    text: "I loved the personalized recipe suggestions. The AI even suggested healthier alternatives for my favorite dishes. Only thing missing is more Indian regional recipes, but I’m sure that will be added soon!",
+    date: "2025-09-24",
+  },
+  {
+    id: 3,
+    name: "Sophia Lee",
+    email: "sophia.lee@example.com",
+    avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+    rating: 5,
+    text: "As a busy professional, I don’t have much time to plan meals. Master Chef AI makes it so simple—quick recipes, clear instructions, and even nutrition details. It feels like having a personal chef at home.",
+    date: "2025-09-20",
+  },
+];
+
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || initialReviews;
+let currentReviewIndex = 0;
+
+// save reviews in localStorage
+function saveReviews() {
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+}
+
+// stars
+function generateStars(rating) {
+  let stars = "";
+  for (let i = 1; i <= 5; i++) {
+    stars +=
+      i <= rating
+        ? '<i class="fas fa-star"></i>'
+        : '<i class="far fa-star"></i>';
+  }
+  return stars;
+}
+
+// date formatting
+function formatDate(dateString) {
+  const options = { year: "numeric", month: "long", day: "numeric" };
+  return new Date(dateString).toLocaleDateString(undefined, options);
+}
+
+// render reviews
+function renderReviews() {
+  const slider = document.querySelector(".reviews-slider");
+  const dotsContainer = document.querySelector(".slider-dots");
+
+  slider.innerHTML = "";
+  dotsContainer.innerHTML = "";
+
+  reviews.forEach((review, index) => {
+    const reviewCard = document.createElement("div");
+    reviewCard.className = "review-card";
+
+    // active/previous classes for animation
+    if (index === currentReviewIndex) {
+      reviewCard.classList.add("active");
+    } else if (index === currentReviewIndex - 1) {
+      reviewCard.classList.add("previous");
+    }
+
+    let avatarHTML = review.avatar
+      ? `<img src="${review.avatar}" alt="${review.name}" class="user-avatar">`
+      : `<div class="default-avatar"><i class="fas fa-user"></i></div>`;
+
+    reviewCard.innerHTML = `
+      <div class="review-header">
+        ${avatarHTML}
+        <div class="user-info">
+          <div class="user-name">${review.name}</div>
+          <div class="review-date">${formatDate(review.date)}</div>
+        </div>
+      </div>
+      <div class="stars">${generateStars(review.rating)}</div>
+      <div class="review-text">${review.text}</div>
+    `;
+    slider.appendChild(reviewCard);
+
+    // dots
+    const dot = document.createElement("div");
+    dot.className = `dot ${index === currentReviewIndex ? "active" : ""}`;
+    dot.addEventListener("click", () => goToReview(index));
+    dotsContainer.appendChild(dot);
+  });
+}
+
+// navigation
+function goToReview(index) {
+  if (index < 0) index = reviews.length - 1;
+  if (index >= reviews.length) index = 0;
+  currentReviewIndex = index;
+  renderReviews();
+}
+
+// add review with optional image
+function addReview(reviewData, imageFile) {
+  if (imageFile) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      saveAndAddReview(reviewData, e.target.result);
+    };
+    reader.readAsDataURL(imageFile);
+  } else {
+    saveAndAddReview(reviewData, null);
+  }
+}
+
+function saveAndAddReview(reviewData, avatar) {
+  const newReview = {
+    id: reviews.length + 1,
+    name: reviewData.name,
+    avatar: avatar,
+    rating: parseInt(reviewData.rating),
+    text: reviewData.text,
+    date: new Date().toISOString().split("T")[0],
+  };
+  reviews.unshift(newReview);
+  currentReviewIndex = 0;
+  saveReviews();
+  renderReviews();
+  closePopupForm();
+  alert("Thank you for your review!");
+}
+
+// popup handling
+function openPopupForm() {
+  document.getElementById("popupOverlay").classList.add("active");
+}
+
+function closePopupForm() {
+  document.getElementById("popupOverlay").classList.remove("active");
+  document.getElementById("reviewForm").reset();
+}
+
+// init
+document.addEventListener("DOMContentLoaded", () => {
+  renderReviews();
+
+  document
+    .querySelector(".prev-btn")
+    .addEventListener("click", () => goToReview(currentReviewIndex - 1));
+
+  document
+    .querySelector(".next-btn")
+    .addEventListener("click", () => goToReview(currentReviewIndex + 1));
+
+  document.getElementById("openPopup").addEventListener("click", openPopupForm);
+  document.getElementById("closePopup").addEventListener("click", closePopupForm);
+
+  document.getElementById("reviewForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const reviewData = {
+      name: document.getElementById("userName").value,
+      email: document.getElementById("userEmail").value,
+      rating: document.querySelector('input[name="rating"]:checked')?.value,
+      text: document.getElementById("reviewText").value,
+    };
+    if (!reviewData.rating) {
+      alert("Please select a rating");
+      return;
+    }
+    const imageFile = document.getElementById("userImage").files[0];
+    addReview(reviewData, imageFile);
+  });
+
+  document.getElementById("popupOverlay").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("popupOverlay")) {
+      closePopupForm();
+    }
+  });
+
+  // auto-slide every 5s
+  setInterval(() => goToReview(currentReviewIndex + 1), 5000);
+});
+/////////////////////// FAQS JS//////////////////////////////////////
+document.querySelectorAll(".faq-item").forEach(item => {
+      const btn = item.querySelector(".icon-btn");
+      const answer = item.querySelector(".answer");
+      const icon = btn.querySelector("i");
+
+      btn.addEventListener("click", () => {
+        item.classList.toggle("active");
+        icon.classList.toggle("fa-plus");
+        icon.classList.toggle("fa-minus");
+      });
+
+      item.querySelector(".question").addEventListener("click", () => {
+        btn.click();
+      });
+    });
